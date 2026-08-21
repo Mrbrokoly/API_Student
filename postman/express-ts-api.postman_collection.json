@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Express TS API",
+    "_postman_id": "b4a2f6d0-1e2a-4a9e-9f3c-express-ts-api",
+    "description": "Collection Postman pour l'API Express + TypeScript + PostgreSQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "etudiantId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Accueil (front)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "Hello world",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/hello", "host": ["{{baseUrl}}"], "path": ["api", "hello"] }
+      }
+    },
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+      }
+    },
+    {
+      "name": "Etudiants - Lister toutes",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/etudiants", "host": ["{{baseUrl}}"], "path": ["etudiants"] }
+      }
+    },
+    {
+      "name": "Etudiants - Lire une ressource",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/etudiants/{{etudiantId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["etudiants", "{{etudiantId}}"]
+        }
+      }
+    },
+    {
+      "name": "Etudiants - Créer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Marie\",\n  \"email\": \"marie.dupont@example.com\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/etudiants", "host": ["{{baseUrl}}"], "path": ["etudiants"] }
+      }
+    },
+    {
+      "name": "Etudiants - Modifier complet (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Marie-Claire\",\n  \"email\": \"mc.dupont@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/etudiants/{{etudiantId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["etudiants", "{{etudiantId}}"]
+        }
+      }
+    },
+    {
+      "name": "Etudiants - Modifier partiel (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Durand\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/etudiants/{{etudiantId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["etudiants", "{{etudiantId}}"]
+        }
+      }
+    },
+    {
+      "name": "Etudiants - Supprimer",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/etudiants/{{etudiantId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["etudiants", "{{etudiantId}}"]
+        }
+      }
+    }
+  ]
+}
